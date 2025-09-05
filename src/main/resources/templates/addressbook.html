@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Address Book</h1>
+
+<a href="/addressbook/add">Add Contact</a> |
+<a href="/addressbook/load">Load from File</a> |
+<a href="/addressbook/save">Save to File</a>
+<br><br>
+
+<form action="/addressbook/search" method="get">
+    <input type="text" name="keyword" placeholder="Search..." required>
+    <button type="submit">Search</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>#</th>
+        <th><a href="/addressbook/fsort">First</a></th>
+        <th><a href="/addressbook/lsort">Last</a></th>
+        <th><a href="/addressbook/psort">Phone</a></th>
+        <th><a href="/addressbook/asort">Address</a></th>
+        <th><a href="/addressbook/esort">Email</a></th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="c, i : ${contacts}">
+        <td th:text="${i.index}"></td>
+        <td th:text="${c.firstName}"></td>
+        <td th:text="${c.lastName}"></td>
+        <td th:text="${c.phone}"></td>
+        <td th:text="${c.address}"></td>
+        <td th:text="${c.email}"></td>
+        <td>
+            <a th:href="@{/addressbook/edit/{id}(id=${i.index})}">Edit</a> |
+            <a th:href="@{/addressbook/remove/{id}(id=${i.index})}">Remove</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        .cards {
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+<h1>Blackjack</h1>
+
+<div th:if="${#lists.isEmpty(game.playerCards)}">
+    <form method="post" action="/blackjack/start">
+        <button type="submit">Start Game</button>
+    </form>
+</div>
+
+<div th:unless="${#lists.isEmpty(game.playerCards)}">
+    <div class="cards">
+        <h3>Your Cards: <span th:text="${game.playerCards}"></span></h3>
+        <h3>Your Total: <span th:text="${game.playerTotal}"></span></h3>
+    </div>
+
+    <div class="cards">
+        <h3>Dealer's Cards:
+            <span th:if="${game.playerTurn}" th:text="${game.dealerVisibleCard} + ', ???'"></span>
+            <span th:if="${!game.playerTurn}" th:text="${game.dealerCards}"></span>
+        </h3>
+        <h3 th:if="${!game.playerTurn}">Dealer Total: <span th:text="${game.dealerTotal}"></span></h3>
+    </div>
+
+    <div th:if="${!game.gameOver}">
+        <form method="post" action="/blackjack/hit">
+            <button type="submit">Hit</button>
+        </form>
+        <form method="post" action="/blackjack/stay">
+            <button type="submit">Stay</button>
+        </form>
+    </div>
+
+    <div th:if="${game.gameOver}">
+        <h2 th:text="${game.message}"></h2>
+        <form method="post" action="/blackjack/start">
+            <button type="submit">Play Again</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

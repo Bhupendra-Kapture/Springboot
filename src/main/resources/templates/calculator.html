@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <style>
+        body {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<h1>Calculator</h1>
+
+<form method="POST" action="/calculator">
+<input type="text" name="expression" placeholder="Enter The Expression"  required/><br>
+<input type="submit" value="Calculate" />
+</form>
+
+<p th:text="'Result: '+${result}"></p>
+</body>
+</html>
